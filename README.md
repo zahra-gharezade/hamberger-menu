@@ -4,7 +4,7 @@ A simple responsive hamburger menu built with HTML, CSS, and JavaScript.
 
 ## Live Demo
 
-[View the live demo](https://zahra-gharezadeh.github.io/hamberger-menu/)
+[View the live demo](https://zahra-gharezade.github.io/hamberger-menu/)
 
 ## Built With
 
