@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منوی همبرگری · زیبا</title>
+    <style>
+        /* reset & base */
+        *, *::before, *::after {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0c0303 0%, #251919 100%);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f0ece4;
+        }
+
+        /* ===== دکمه همبرگر (toogle) ===== */
+        .toogle {
+            width: 54px;
+            height: 54px;
+            border: 1.5px solid rgba(255, 215, 150, 0.25);
+            position: fixed;
+            top: 40px;
+            right: 40px;
+            cursor: pointer;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-content: space-evenly;
+            background: rgba(10, 10, 10, 0.45);
+            backdrop-filter: blur(4px);
+            border-radius: 40% 60% 40% 60% / 50% 40% 60% 50%;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(255, 180, 100, 0.15);
+            /* transition: all 0.2s ease; */
+            z-index: 100;
+        }
+        .toogle:hover {
+            background: rgba(220, 140, 70, 0.2);
+            border-color: #e8b88a;
+            transform: scale(1.02);
+            box-shadow: 0 0 18px #c2844e55;
+        }
+        .toogle > span {
+            width: 70%;
+            height: 2.5px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #f5cdb0, #e2b48b);
+            box-shadow: 0 0 6px #eaba8e77;
+            /* transition: 0.2s; */
+            margin: 2px 0;
+            transform-origin: right;
+            transition: .4s;
+        }
+        /* .toogle span:nth-child(1) { width: 55%; }
+        .toogle span:nth-child(2) { width: 75%; }
+        .toogle span:nth-child(3) { width: 45%; } */
+
+        /* ===== منوی اصلی ===== */
+        .menu {
+            width: 260px;
+            height: 100vh;
+            background: rgba(8, 8, 10, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: fixed;
+            top: 0;
+            right: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: stretch;
+            padding: 6rem 1.8rem 2rem 1.8rem;
+            border-left: 1px solid rgba(235, 195, 145, 0.15);
+            box-shadow: -12px 0 40px -10px #000000cc, inset -6px 0 12px rgba(255, 180, 100, 0.02);
+            list-style: none;
+            transform: translateX(100%);
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+            z-index: 90;
+        }
+
+        /* آیتم‌های منو */
+        .menu li {
+            margin: 12px 0;
+            border-bottom: 1px solid rgba(255, 215, 160, 0.06);
+            padding-bottom: 10px;
+            transform: translateX(6px);
+            transition: 0.2s ease;
+            position: relative;
+        }
+        .menu li::before {
+            content: "◈";
+            position: absolute;
+            left: -18px;
+            top: 6px;
+            font-size: 1rem;
+            color: #cd9f72;
+            opacity: 0.5;
+            text-shadow: 0 0 8px #cd9f7244;
+        }
+        .menu li:hover {
+            padding-left: 8px;
+            border-bottom-color: #cba06b55;
+        }
+        .menu li:hover::before {
+            opacity: 1;
+            color: #ebbc8b;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #e6d6c0;
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            display: inline-block;
+            padding: 8px 4px 4px 0;
+            background: transparent;
+            text-shadow: 0 2px 6px #00000055;
+            transition: 0.25s;
+            position: relative;
+            font-family: 'Segoe UI', 'Quicksand', system-ui, sans-serif;
+            word-break: break-word;
+        }
+        .menu a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 30%;
+            height: 2px;
+            background: linear-gradient(90deg, #eebb88, #c99160);
+            border-radius: 10px;
+            opacity: 0.25;
+            transition: 0.3s ease;
+        }
+        .menu a:hover {
+            color: #f7e3d1;
+            text-shadow: 0 0 18px #dba97a, 0 2px 12px #bb7f4e77;
+            letter-spacing: 1.5px;
+        }
+        .menu a:hover::after {
+            width: 70%;
+            opacity: 0.8;
+            background: linear-gradient(90deg, #f1caa3, #daa877);
+            height: 2.5px;
+        }
+
+        /* ===== دکمه همبرگر فعال (فقط برای دکوراسیون) ===== */
+        .toogle:active {
+            transform: scale(0.90);
+            background: rgba(200, 130, 70, 0.25);
+        }
+
+        /* منوی همیشه باز (دموی استاتیک) — فقط برای نمایش زیبایی */
+        /* در صورت نیاز به پنهان کردن منو در حالت اولیه، 
+           می‌توانید .menu { right: -280px; } بدهید، اما اسکریپت نمی‌نویسم.
+           برای نمایش زیبا، منو را در حالت visible نگه می‌دارم.
+        */
+
+        /* ===== افکت‌های تزیینی اضافه ===== */
+        body::after {
+            content: "✦";
+            position: fixed;
+            bottom: 20px;
+            left: 30px;
+            font-size: 2.4rem;
+            color: #c9a07418;
+            letter-spacing: 12px;
+            text-shadow: 0 0 12px #a0764b33;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* دیزاین لوکس برای اسکرول بار (اختیاری) */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f0e0d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7a5f47;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div data-status="off" class="toogle" onclick="clickopenmenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <ul class="menu">
+        <li><a href="#">menu</a></li>
+        <li><a href="#">menu</a></li>
+        <li><a href="#">menu</a></li>
+        <li><a href="#">menu</a></li>
+        <li><a href="#">menu</a></li>
+        <li><a href="#">menu</a></li>
+    </ul>
+    <!-- هیچ جاوااسکریپتی اضافه نشده است -->
+</body>
+<script>
+    const  _span = document.querySelectorAll('.toogle>span')
+    const  _toogle = document.querySelector('.toogle')
+    const  _menu = document.querySelector('.menu')
+
+    function clickopenmenu() {
+        if( _toogle.getAttribute('data-status') == 'off'){
+            ////////////////////////
+            _span[0].style.transform='rotate(-49deg)'
+            _span[1].style.transform='scalex(0)'
+            _span[2].style.transform='rotate(49deg)'
+
+             _menu.style.transform='translatex(0)'
+
+            ////////////////////////
+
+           _toogle.setAttribute('data-status' , 'on')
+
+        } else {
+            //////////////////////
+            _span[0].style.transform='rotate(0deg)'
+            _span[1].style.transform='scalex(1)'
+            _span[2].style.transform='rotate(0deg)'
+
+            _menu.style.transform='translatex(100%)'
+            /////////////////////////
+
+            _toogle.setAttribute('data-status', 'off')
+        }  
+    } 
+</script>
+</html>
